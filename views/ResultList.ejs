@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('layouts/header'); -%>
+
+  <body>
+    <%- include('layouts/navbar'); -%>
+
+    <!-- Page Header -->
+    <header
+      class="masthead"
+      style="background-image: url('/assets/img/appointment-bg.jpg')"
+    >
+      <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+          <div class="col-md-10 col-lg-8 col-xl-7">
+            <div class="page-heading">
+              <h1>User Results</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mb-4">
+      <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+          <div class="col-md-12">
+            <div class="my-5">
+              <!-- Table to Display Results -->
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Car Details</th>
+                    <th>G2 Result</th>
+                    <th>G Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% users.forEach(user => { %>
+                  <tr>
+                    <td><%= user.username %></td>
+                    <td>
+                      Make: <%= user.car_details.make %>, Model: <%=
+                      user.car_details.model %>, Year: <%= user.car_details.year
+                      %>, Plate: <%= user.car_details.plateNumber %>
+                    </td>
+                    <td><%= user.result || '' %></td>
+                    <td><%= user.gresult || '' %></td>
+                  </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <%- include('layouts/footer'); -%> <%- include('layouts/scripts'); -%>
+  </body>
+</html>

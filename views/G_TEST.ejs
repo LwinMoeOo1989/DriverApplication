@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('layouts/header'); -%>
+<body>
+
+  <%- include('layouts/navbar'); -%>
+  
+ <!-- Page Header-->
+ <header class="masthead" style="background-image: url('assets/img/home-bg.jpg')">
+  <div class="container position-relative px-4 px-lg-5">
+      <div class="row gx-4 gx-lg-5 justify-content-center">
+          <div class="col-md-10 col-lg-8 col-xl-7">
+              <div class="site-heading">
+                  <h1>G_TEST</h1>
+                  <span class="subheading">G_TEST</span>
+              </div>
+          </div>
+      </div>
+  </div>
+</header>
+<!-- Main Content-->
+  <main class="mb-4">
+    <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+            <div class="col-md-10 col-lg-8 col-xl-7">
+              <div class="container mt-5">
+                <h1>G Page</h1>
+
+                <!-- Display retrieved data -->
+                <% if (user) { %>
+                  <div class="mt-5">
+                    <h3>Retrieved User Information</h3>
+                    <form action="/G_TEST/Update" method="post">
+                      <!-- First Name -->
+                      <div class="form-floating mb-3">
+                        <input class="form-control" id="firstName" name="firstname" type="text" 
+                               value="<%= user.firstname %>" placeholder="Enter first name..." required readonly />
+                        <label for="firstName">First Name</label>
+                      </div>
+                    
+                      <!-- Last Name -->
+                      <div class="form-floating mb-3">
+                        <input class="form-control" id="lastName" name="lastname" type="text" 
+                               value="<%= user.lastname %>" placeholder="Enter last name..." required readonly/>
+                        <label for="lastName">Last Name</label>
+                      </div>
+                    
+                      <!-- Age -->
+                      <div class="form-floating mb-3">
+                        <input class="form-control" id="age" name="age" type="number" 
+                               value="<%= user.age %>" placeholder="Enter age..." required readonly />
+                        <label for="age">Age</label>
+                      </div>
+                    
+                      <!-- License Number -->
+                      <div class="form-floating mb-3">
+                        <input class="form-control" id="licenseNo" name="licenseNo" type="text" 
+                               value="<%= user.licenseNo %>" placeholder="Enter license number..." maxlength="8" required />
+                        <label for="licenseNo">License Number</label>
+                      </div>
+
+                      <h2>Available Appointments</h2>
+                      <div class="form-floating mb-3">
+                        <select class="form-select" id="availableAppointments" name="selectedAppointment" required  >
+                          <option value="" disabled <%= !user.appointments ? 'selected' : '' %>>Select an available appointment</option>
+                          <% appointmentOptions.forEach(option => { %>
+                            <option value="<%= option.id %>" <%= user.appointments === option.id ? 'selected' : '' %>>
+                              <%= option.display %>
+                            </option>
+                          <% }); %>
+                        </select>
+                        <label for="availableAppointments">Available Appointments</label>
+                        <div class="invalid-feedback">Please select an appointment.</div>
+                      </div>
+          
+                    
+                      <!-- Car Information -->
+                      <h2>Car Information</h2>
+                    
+                      <!-- Car Make -->
+                      <div class="form-floating mb-3">
+                        <input class="form-control" id="make" name="make" type="text" 
+                               value="<%= user.car_details.make %>" placeholder="Enter car make..." required readonly />
+                        <label for="make">Car Make</label>
+                      </div>
+                    
+                      <!-- Car Model -->
+                      <div class="form-floating mb-3">
+                        <input class="form-control" id="model" name="model" type="text" 
+                               value="<%= user.car_details.model %>" placeholder="Enter car model..." required  readonly/>
+                        <label for="model">Car Model</label>
+                      </div>
+                    
+                      <!-- Car Year -->
+                      <div class="form-floating mb-3">
+                        <input class="form-control" id="year" name="year" type="number" 
+                               value="<%= user.car_details.year %>" placeholder="Enter car year..." required  readonly/>
+                        <label for="year">Car Year</label>
+                      </div>
+                    
+                      <!-- Plate Number -->
+                      <div class="form-floating mb-3">
+                        <input class="form-control" id="plateNumber" name="plateNumber" type="text" 
+                               value="<%= user.car_details.plateNumber %>" placeholder="Enter plate number..." required readonly />
+                        <label for="plateNumber">Plate Number</label>
+                      </div>
+                      
+                      <% if (user.result && testType=="G") { %>
+                        <!-- result -->
+                        <div class="form-floating mb-3">
+                          <input class="form-control" id="result" name="gresult" type="text"                       
+                                 value="<%= user.gresult %>" readonly />
+                          <label for="gresult">result</label>
+                        </div>
+                      
+                        <!-- comment -->
+                        <div class="form-floating mb-3">
+                          <input class="form-control" id="comment" name="gcomment" type="text"
+                                 value="<%= user.gcomment %>" readonly />
+                          <label for="gcomment">comment</label>
+                        </div>
+                      <% } %>
+                      <!-- Submit Button -->
+                      <button class="btn btn-success" type="submit">Update Information</button>
+                    </form>
+                  </div>
+                <% } else if (message) { %>
+
+                <!-- No user found or other messages -->
+                <div class="alert alert-danger mt-5">
+                  <%= message %>
+                  <a href="/G2_TEST" class="btn btn-secondary">Go to G2 Page</a>
+                </div>
+                <% } %>
+              </div>
+            </div>
+        </div>
+    </div>
+  </main>
+
+  <%- include('layouts/footer'); -%>
+  <%- include('layouts/scripts'); -%>
+</body>
+</html>

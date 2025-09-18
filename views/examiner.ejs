@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('layouts/header'); -%>
+
+  <body>
+    <%- include('layouts/navbar'); -%>
+
+    <!-- Page Header -->
+    <header
+      class="masthead"
+      style="background-image: url('/assets/img/appointment-bg.jpg')"
+    >
+      <div class="container position-relative px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+          <div class="col-md-10 col-lg-8 col-xl-7">
+            <div class="page-heading">
+              <h1>Appointments</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mb-4">
+      <div class="container px-4 px-lg-5">
+        <div class="row gx-4 gx-lg-5 justify-content-center">
+          <div class="col-md-10 col-lg-8 col-xl-7">
+            <div class="my-5">
+              <!-- Appointment Form -->
+              <form action="/examiner/store" method="POST">
+                <!-- Date Picker -->
+                <div class="form-floating mb-3">
+                  <input
+                    class="form-control"
+                    id="appointmentDate"
+                    type="date"
+                    name="date"
+                    value="<%= selectedDate %>"
+                    required
+                  />
+                  <label for="appointmentDate">Select Date</label>
+                </div>
+                <!-- Checkboxes for Test Type Selection -->
+                <div class="mb-3">
+                  <label class="form-label">Select Test Type(s):</label>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="testTypeG"
+                      name="testType"
+                      value="G"
+                      checked
+                    />
+                    <label class="form-check-label" for="testTypeG">G</label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="testTypeG2"
+                      name="testType"
+                      value="G2"
+                      checked
+                    />
+                    <label class="form-check-label" for="testTypeG2">G2</label>
+                  </div>
+                </div>
+                <!-- Appointments Dropdown -->
+                <div class="mb-3">
+                  <label for="appointmentsSelect" class="form-label"
+                    >Select Appointment:</label
+                  >
+                  <select
+                    id="appointmentsSelect"
+                    name="selectedAppointment"
+                    class="form-select"
+                    required
+                  >
+                    <option value="">-- Select Appointment --</option>
+                    <% appointments.forEach(appointment => { %> <% if
+                    (appointment.ActivateUserDetails) { %>
+                    <option
+                      value="<%= appointment.ActivateUserDetails._id %>"
+                      data-firstname="<%= appointment.ActivateUserDetails.firstname %>"
+                      data-lastname="<%= appointment.ActivateUserDetails.lastname %>"
+                      data-car-make="<%= appointment.ActivateUserDetails.car_details.make %>"
+                      data-car-model="<%= appointment.ActivateUserDetails.car_details.model %>"
+                      data-car-year="<%= appointment.ActivateUserDetails.car_details.year %>"
+                      data-car-plate-number="<%= appointment.ActivateUserDetails.car_details.plateNumber %>"
+                      data-testType="<%= appointment.ActivateUserDetails.testType %>"
+                      data-result="<%= appointment.ActivateUserDetails.result || '' %>"
+                      data-comment="<%= appointment.ActivateUserDetails.comment || '' %>"
+                      data-gresult="<%= appointment.ActivateUserDetails.gresult || '' %>"
+                      data-gcomment="<%= appointment.ActivateUserDetails.gcomment || '' %>"
+                    >
+                      <%= appointment.ActivateUserDetails.firstname %> <%=
+                      appointment.ActivateUserDetails.lastname %> - <%=
+                      appointment.time %> (<%=
+                      appointment.ActivateUserDetails.testType %>)
+                    </option>
+                    <% } %> <% }); %>
+                  </select>
+                </div>
+
+                <input type="hidden" id="userId" name="userId" />
+                <!-- Text Boxes to Display User Data -->
+                <div class="mb-3">
+                  <label for="firstname" class="form-label">First Name:</label>
+                  <input
+                    type="text"
+                    id="firstname"
+                    class="form-control"
+                    readonly
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="lastname" class="form-label">Last Name:</label>
+                  <input
+                    type="text"
+                    id="lastname"
+                    class="form-control"
+                    readonly
+                  />
+                </div>
+
+                <!-- Text Boxes to Display Car Details -->
+                <div class="mb-3">
+                  <label for="carMake" class="form-label">Car Make:</label>
+                  <input
+                    type="text"
+                    id="carMake"
+                    class="form-control"
+                    readonly
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="carModel" class="form-label">Car Model:</label>
+                  <input
+                    type="text"
+                    id="carModel"
+                    class="form-control"
+                    readonly
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="carYear" class="form-label">Car Year:</label>
+                  <input
+                    type="text"
+                    id="carYear"
+                    class="form-control"
+                    readonly
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="carPlateNumber" class="form-label"
+                    >Car Plate Number:</label
+                  >
+                  <input
+                    type="text"
+                    id="carPlateNumber"
+                    class="form-control"
+                    readonly
+                  />
+                </div>
+
+                <!-- Result Dropdown (Editable) -->
+                <div class="mb-3">
+                  <label for="result" class="form-label">Result:</label>
+                  <select
+                    class="form-select"
+                    id="result"
+                    name="result"
+                    required
+                  >
+                    <option value="">-- Select Result --</option>
+                    <option value="Pass">Pass</option>
+                    <option value="Fail">Fail</option>
+                  </select>
+                </div>
+
+                <!-- Comment Field (Editable) -->
+                <div class="form-floating mb-3">
+                  <input
+                    class="form-control"
+                    id="comment"
+                    name="comment"
+                    type="text"
+                  />
+                  <label for="comment">Comment</label>
+                </div>
+
+                <!-- Submit Button -->
+                <button class="btn btn-success text-uppercase" type="submit">
+                  Update Information
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <%- include('layouts/footer'); -%> <%- include('layouts/scripts'); -%>
+
+    <!-- JavaScript for Date Change Event and User Data Binding -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Get references to the checkboxes and the appointments dropdown
+        const appointmentDateSelect =
+          document.getElementById("appointmentDate");
+        const testTypeG = document.getElementById("testTypeG");
+        const testTypeG2 = document.getElementById("testTypeG2");
+        const appointmentsSelect =
+          document.getElementById("appointmentsSelect");
+
+        // Get references to the form fields for user data and car details
+        const firstnameField = document.getElementById("firstname");
+        const lastnameField = document.getElementById("lastname");
+        const carMakeField = document.getElementById("carMake");
+        const carModelField = document.getElementById("carModel");
+        const carYearField = document.getElementById("carYear");
+        const carPlateNumberField = document.getElementById("carPlateNumber");
+        const resultField = document.getElementById("result");
+        const commentField = document.getElementById("comment");
+        const userIdField = document.getElementById("userId");
+
+        appointmentDateSelect.addEventListener("change", function () {
+          fetchAndPopulateAppointments();
+        });
+
+        // Store all the original options for filtering later
+        const allOptions = Array.from(
+          appointmentsSelect.querySelectorAll("option")
+        ).slice(1);
+
+        // Function to filter and display appointments based on selected test types
+        function filterAppointments() {
+          const selectedTests = [];
+          if (testTypeG.checked) selectedTests.push("G");
+          if (testTypeG2.checked) selectedTests.push("G2");
+
+          // Clear the current dropdown options
+          appointmentsSelect.innerHTML =
+            '<option value="">-- Select Appointment --</option>';
+
+          // Filter and append the options based on selected test types
+          allOptions.forEach((option) => {
+            const testType = option.getAttribute("data-testType");
+            if (selectedTests.includes(testType)) {
+              appointmentsSelect.appendChild(option);
+            }
+          });
+
+          // Trigger a change event to populate fields for the first option
+          appointmentsSelect.dispatchEvent(new Event("change"));
+        }
+
+        // Event listener for appointment selection to populate user data and car details
+        appointmentsSelect.addEventListener("change", function () {
+          const selectedOption = this.options[this.selectedIndex];
+
+          // Get user data from data attributes
+          const firstname = selectedOption.getAttribute("data-firstname") || "";
+          const userId = selectedOption.value;
+          const lastname = selectedOption.getAttribute("data-lastname") || "";
+          const carMake = selectedOption.getAttribute("data-car-make") || "";
+          const carModel = selectedOption.getAttribute("data-car-model") || "";
+          const carYear = selectedOption.getAttribute("data-car-year") || "";
+          const carPlateNumber =
+            selectedOption.getAttribute("data-car-plate-number") || "";
+          const result = selectedOption.getAttribute("data-result") || "";
+          const comment = selectedOption.getAttribute("data-comment") || "";
+          const gresult = selectedOption.getAttribute("data-gresult") || "";
+          const gcomment = selectedOption.getAttribute("data-gcomment") || "";
+
+          // Populate the text boxes with the user and car data
+          firstnameField.value = firstname;
+          lastnameField.value = lastname;
+          carMakeField.value = carMake;
+          carModelField.value = carModel;
+          carYearField.value = carYear;
+          carPlateNumberField.value = carPlateNumber;
+          userIdField.value = userId;
+
+          // Check if G is selected and bind appropriate values
+          if (testTypeG.checked) {
+            resultField.value = gresult;
+            commentField.value = gcomment;
+          } else {
+            resultField.value = result;
+            commentField.value = comment;
+          }
+        });
+
+        // Event listeners for checkbox changes to filter appointments
+        testTypeG.addEventListener("change", function () {
+          fetchAndPopulateAppointments();
+        });
+
+        testTypeG2.addEventListener("change", function () {
+          fetchAndPopulateAppointments();
+        });
+
+        // Call the function on page load to display default appointments
+        filterAppointments();
+
+        function clearUserInput() {
+          firstnameField.value = "";
+          lastnameField.value = "";
+          carMakeField.value = "";
+          carModelField.value = "";
+          carYearField.value = "";
+          carPlateNumberField.value = "";
+          resultField.value = "";
+          commentField.value = "";
+        }
+
+        // Function to clear and populate appointments dropdown
+        async function fetchAndPopulateAppointments() {
+          try {
+            const selectedDate = appointmentDateSelect.value;
+            let testType = "";
+
+            if (testTypeG.checked && testTypeG2.checked) testType = "both";
+            else if (testTypeG2.checked && !testTypeG.checked) testType = "g2";
+            else if (!testTypeG2.checked && testTypeG.checked) testType = "g";
+
+            // Fetch appointments from the API
+            const response = await fetch(
+              `http://localhost:4000/examiner/appointments?date=${selectedDate}&testType=${testType}`
+            );
+            if (!response.ok) throw new Error("Failed to fetch appointments");
+
+            const appointments = await response.json();
+
+            // Clear current options
+            appointmentsSelect.innerHTML =
+              '<option value="">-- Select Appointment --</option>';
+
+            // Populate dropdown with new options
+            appointments.forEach((appointment) => {
+              if (appointment.ActivateUserDetails) {
+                const option = document.createElement("option");
+                option.value = appointment.ActivateUserDetails._id;
+                option.textContent = `${appointment.ActivateUserDetails.firstname} ${appointment.ActivateUserDetails.lastname} - ${appointment.time}`;
+                option.dataset.firstname =
+                  appointment.ActivateUserDetails.firstname;
+                option.dataset.lastname =
+                  appointment.ActivateUserDetails.lastname;
+                option.dataset.carMake =
+                  appointment.ActivateUserDetails.car_details.make;
+                option.dataset.carModel =
+                  appointment.ActivateUserDetails.car_details.model;
+                option.dataset.carYear =
+                  appointment.ActivateUserDetails.car_details.year;
+                option.dataset.carPlateNumber =
+                  appointment.ActivateUserDetails.car_details.plateNumber;
+                option.dataset.testType =
+                  appointment.ActivateUserDetails.testType;
+                option.dataset.result =
+                  appointment.ActivateUserDetails.result || "";
+                option.dataset.comment =
+                  appointment.ActivateUserDetails.comment || "";
+                appointmentsSelect.appendChild(option);
+              }
+            });
+
+            clearUserInput();
+          } catch (error) {
+            console.error("Error populating appointments:", error);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

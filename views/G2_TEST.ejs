@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('layouts/header'); -%>
+<body>
+
+  <%- include('layouts/navbar'); -%>
+    
+ <!-- Page Header-->
+ <header class="masthead" style="background-image: url('assets/img/home-bg.jpg')">
+  <div class="container position-relative px-4 px-lg-5">
+      <div class="row gx-4 gx-lg-5 justify-content-center">
+          <div class="col-md-10 col-lg-8 col-xl-7">
+              <div class="site-heading">
+                  <h1>G2_TEST</h1>
+                  <span class="subheading">G2_TEST</span>
+              </div>
+          </div>
+      </div>
+  </div>
+</header>
+<!-- Main Content-->
+<main class="mb-4">
+  <div class="container px-4 px-lg-5">
+    <div class="row gx-4 gx-lg-5 justify-content-center">
+      <div class="col-md-10 col-lg-8 col-xl-7">
+        <div class="container mt-5">
+          <h2>Personal Information</h2>
+          <!-- Form for Personal Information and Car Details -->
+          <form action="/G2_TEST/store" method="POST">
+            <!-- First Name -->
+            <div class="form-floating mb-3">
+              <input class="form-control" id="firstName" name="firstname" type="text"
+                     placeholder="Enter your first name..." required
+                     value="<%= user.firstname %>" <%= isDisabled ? 'readonly' : '' %> />
+              <label for="firstName">First Name</label>
+              <div class="invalid-feedback">First name is required.</div>
+            </div>
+          
+            <!-- Last Name -->
+            <div class="form-floating mb-3">
+              <input class="form-control" id="lastName" name="lastname" type="text"
+                     placeholder="Enter your last name..." required
+                     value="<%= user.lastname %>" <%= isDisabled ? 'readonly' : '' %> />
+              <label for="lastName">Last Name</label>
+              <div class="invalid-feedback">Last name is required.</div>
+            </div>
+          
+            <!-- License Number -->
+            <div class="form-floating mb-3">
+              <input class="form-control" id="licenseNo" name="licenseNo" type="text"
+                     placeholder="Enter your license number..." maxlength="8" required
+                     value="<%= user.licenseNo %>" <%= isDisabled ? 'readonly' : '' %> />
+              <label for="licenseNo">License Number (8 characters)</label>
+              <div class="invalid-feedback">License number is required.</div>
+            </div>
+          
+            <!-- Age -->
+            <div class="form-floating mb-3">
+              <input class="form-control" id="age" name="age" type="number"
+                     placeholder="Enter your age..." required
+                     value="<%= user.age %>" <%= isDisabled ? 'readonly' : '' %> />
+              <label for="age">Age</label>
+              <div class="invalid-feedback">Age is required.</div>
+            </div>
+
+
+            <h2>Available Appointments</h2>
+            <div class="form-floating mb-3">
+              <select class="form-select" id="availableAppointments" name="selectedAppointment" required  >
+                <option value="" disabled <%= !user.appointments ? 'selected' : '' %>>Select an available appointment</option>
+                <% appointmentOptions.forEach(option => { %>
+                  <option value="<%= option.id %>" <%= user.appointments === option.id ? 'selected' : '' %>>
+                    <%= option.display %>
+                  </option>
+                <% }); %>
+              </select>
+              <label for="availableAppointments">Available Appointments</label>
+              <div class="invalid-feedback">Please select an appointment.</div>
+            </div>
+
+            <!-- Car Information Section -->
+            <h2>Car Information</h2>
+          
+            <!-- Make -->
+            <div class="form-floating mb-3">
+              <input class="form-control" id="make" name="car_details[make]" type="text"
+                     placeholder="Enter car make..." required
+                     value="<%= user.car_details.make %>" />
+              <label for="make">Make</label>
+              <div class="invalid-feedback">Car make is required.</div>
+            </div>
+          
+            <!-- Model -->
+            <div class="form-floating mb-3">
+              <input class="form-control" id="model" name="car_details[model]" type="text"
+                     placeholder="Enter car model..." required
+                     value="<%= user.car_details.model %>" />
+              <label for="model">Model</label>
+              <div class="invalid-feedback">Car model is required.</div>
+            </div>
+          
+            <!-- Year -->
+            <div class="form-floating mb-3">
+              <input class="form-control" id="year" name="car_details[year]" type="number"
+                     placeholder="Enter car year..." min="1900" max="2024" required
+                     value="<%= user.car_details.year %>" />
+              <label for="year">Year</label>
+              <div class="invalid-feedback">Car year is required.</div>
+            </div>
+          
+            <!-- Plate Number -->
+            <div class="form-floating mb-3">
+              <input class="form-control" id="plateNumber" name="car_details[plateNumber]" type="text"
+                     placeholder="Enter plate number..." required
+                     value="<%= user.car_details.plateNumber %>" />
+              <label for="plateNumber">Plate Number</label>
+              <div class="invalid-feedback">Plate number is required.</div>
+            </div>
+            <% if (user.result) { %>
+              <!-- result -->
+              <div class="form-floating mb-3">
+                <input class="form-control" id="result" name="result" type="text"                       
+                       value="<%= user.result %>" readonly />
+                <label for="result">result</label>
+              </div>
+            
+              <!-- comment -->
+              <div class="form-floating mb-3">
+                <input class="form-control" id="comment" name="comment" type="text"
+                       value="<%= user.comment %>" readonly />
+                <label for="comment">comment</label>
+              </div>
+            <% } %>
+
+           
+            <!-- Submit Button -->
+            <button class="btn btn-primary" type="submit">Submit</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+  <%- include('layouts/footer'); -%>
+
+  <%- include('layouts/scripts'); -%>
+  <script src= "/public/js/G2_test.js"></script>
+</body>
+</html>
